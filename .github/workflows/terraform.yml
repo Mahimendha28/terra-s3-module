@@ -9,10 +9,15 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    
+
+    strategy:
+      matrix:
+        env: [dev, prod]
+
     defaults:
       run:
-        working-directory: envs/dev
+        working-directory: envs/${{ matrix.env }}
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -40,5 +45,5 @@ jobs:
         run: terraform plan -input=false
 
       - name: Apply
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.env == 'dev'
         run: terraform apply -auto-approve -input=false
