@@ -1,7 +1,7 @@
 module "dev_bucket" {
   source      = "./modules/s3"
   bucket_name = "yourname-dev-bucket-4821"
-  environment = "dev"
+  environment = "development"
 }
 
 module "prod_bucket" {
