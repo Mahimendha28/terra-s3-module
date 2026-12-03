@@ -1,6 +1,8 @@
 name: Terraform Check
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
 
@@ -33,3 +35,7 @@ jobs:
 
       - name: Plan
         run: terraform plan -input=false
+
+      - name: Apply
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: terraform apply -auto-approve -input=false
